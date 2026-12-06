@@ -201,9 +201,11 @@
     setTimeout(() => {
       if (token !== generation) return;
       if (valid) {
-        const removed = new Set(selected);
-        cards = cards.filter((_, position) => !removed.has(position));
-        cards.push(...deck.splice(0, Math.max(0, minimum - cards.length)));
+        const positions = [...selected].sort((a, b) => a - b);
+        const count = Math.max(0, minimum - (cards.length - positions.length));
+        const replacements = deck.splice(0, count);
+        positions.forEach((position, index) => { cards[position] = replacements[index] || null; });
+        cards = cards.filter(Boolean);
         replenish();
       }
       selected = [];
