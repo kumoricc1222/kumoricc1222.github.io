@@ -64,7 +64,7 @@ function harness(mode = 'normal', initial = {}, search = '') {
 }
 
 test('each game entry can finish a complete board and save seven-column history exactly once', () => {
-  for (const mode of ['normal', 'hard', 'crazy']) {
+  for (const mode of ['normal', 'hard']) {
     const app = harness(mode, {}, '?daily=2026-12-06');
     assert.equal(app.get('hintBtn').disabled, true);
     app.get('startBtn').click();
@@ -127,12 +127,12 @@ test('pause conceals the board, stops interaction and excludes paused time', () 
 
 test('invalid dates, malformed history and unavailable storage do not stop play', () => {
   const app = harness('normal', { 'forest-set-history-v2': '[null,42,{"mode":"normal","score":{"toString":null}},{},[]]', setGameHistory: 'invalid json' }, '?daily=2026-02-31');
-  assert.equal(app.get('dailyLabel').textContent, '自由牌局');
+  assert.equal(app.get('dailyLabel').textContent, '');
   app.context.localStorage.getItem = () => { throw new Error('denied'); };
   app.get('startBtn').click();
   app.get('hintBtn').click();
   assert.equal(app.get('hintBtn').disabled, false);
-  assert.match(app.get('status').textContent, /提示/);
+  assert.match(app.get('status').textContent, /張是一組/);
 });
 
 test('backgrounding during evaluation pauses immediately and keeps keyboard focus after a normal result', () => {

@@ -1,8 +1,32 @@
-﻿<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>遊戲指南｜石山巔林</title><meta name="description" content="一分鐘學會 Set，認識四個屬性與三張、四張配對規則。"><link rel="stylesheet" href="style.css"><script src="site.js" defer></script></head><body>
-<header class="site-header wrap"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">✳</span>石山巔林</a><nav class="nav" aria-label="主選單"><a href="gameyaritai.html" aria-current="page">遊戲指南</a><a href="about.html" class="about-nav">關於巔林</a><button class="theme-toggle" aria-label="切換深色模式">☾</button></nav></header>
-<main class="wrap"><div class="page-heading"><p class="eyebrow">How to play</p><h1>規則很簡單。<br>發現，就交給你。</h1><p>從桌面選出一組牌。在每一個屬性上，只要符合「全部相同」或「全部不同」，就是一組 Set。IN 與 SP 選 3 張，AT 要選 4 張。</p></div>
-<div class="rules-grid"><section class="panel"><h2>四個屬性，一起看。</h2><p>每個屬性都要獨立通過檢查。只要有一個屬性出現「兩張相同、一張不同」，就不成立。</p><div class="attribute-list"><div><strong>顏色</strong><small>紅、綠、紫</small></div><div><strong>形狀</strong><small>橢圓、菱形、曲線</small></div><div><strong>填色</strong><small>實心、條紋、空心</small></div><div><strong>數量</strong><small>1 個、2 個、3 個</small></div></div><p style="margin-top:22px">AT 進階版各增加一種變化，包含黃色、矩形、點點與 4 個圖案。每組 4 張，每個屬性要四張相同或四張各異。</p></section>
-<section class="panel"><p class="eyebrow">Try a little</p><h2>這三張，算一組嗎？</h2><div class="practice-cards" role="img" aria-label="三張卡牌，分別是一個紅色、綠色和紫色條紋橢圓"><div class="mini-card"><i class="oval"></i></div><div class="mini-card"><i class="oval" style="border-color:#4c8060;background:repeating-linear-gradient(45deg,transparent 0 4px,#4c8060 4px 6px)"></i></div><div class="mini-card"><i class="oval" style="border-color:#7544a7;background:repeating-linear-gradient(45deg,transparent 0 4px,#7544a7 4px 6px)"></i></div></div><div class="practice-actions"><button class="button primary" data-answer="yes">是，一組 Set！</button><button class="button" data-answer="no">好像不太對？</button></div><p id="practiceFeedback" class="practice-feedback" aria-live="polite">試著分別檢查顏色、形狀、填色與數量。</p></section></div>
-<section class="section"><div class="section-title"><h2>選好心情，就出發。</h2></div><div class="mode-grid"><a class="mode-card" href="normalmode.html"><div class="mode-top"><span class="mode-code">IN</span><span class="tag">81 張 · 3 張一組</span></div><h3>經典入門</h3><p>適合第一次玩，沒有時間限制。找不到時可以用提示。</p><strong>開始經典</strong></a><a class="mode-card" href="hardmode.html"><div class="mode-top"><span class="mode-code">AT</span><span class="tag">256 張 · 4 張一組</span></div><h3>進階挑戰</h3><p>每個屬性有四種變化，選四張配成一組。準備好深呼吸了嗎？</p><strong>挑戰進階</strong></a><a class="mode-card" href="crazmode.html"><div class="mode-top"><span class="mode-code">SP</span><span class="tag">81 張 · 3 張一組</span></div><h3>巔林特別篇</h3><p>經典規則搭配火星文，想換換心情就來這裡。</p><strong>進入異世界</strong></a></div></section>
-<section class="section"><details><summary>沒有 Set 的時候怎麼辦？</summary><p>系統會自動補牌，直到桌面有解，或牌庫耗盡。牌庫耗盡且桌面沒有 Set 時，本局才會結束。</p></details><details><summary>分數、計時與提示如何計算？</summary><p>每找到一組得 1 分，選錯會記錄次數。提示次數單獨記錄，沒有扣分。暫停與切換到其他分頁時會停止計時，回來後按繼續。</p></details><details><summary>每日牌局怎麼分享？</summary><p>從首頁進入今日牌局，複製網址分享。同日期連結會產生相同的初始牌序。紀錄只儲存在目前的瀏覽器，提示與用時可作為朋友間的比較。</p></details><details><summary>想看數學版規則？</summary><p>經典模式可用 Z₃⁴ 的向量表示。三張卡 x、y、z 構成 Set，等價於 x + y + z = (0,0,0,0)，各分量以模 3 運算。AT 使用四張全部相同或全部不同的延伸規則。</p></details></section>
-</main><footer class="footer wrap"><span>慢慢觀察，快樂發現。</span><a href="index.html">回到巔林首頁</a></footer></body></html>
+﻿<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>規則｜石山巔林</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">石山巔林</a>
+  <nav aria-label="主選單">
+    <a href="normalmode.html">IN</a>
+    <a href="hardmode.html">AT</a>
+    <a href="gameyaritai.html" aria-current="page">規則</a>
+    <button class="theme-toggle" type="button" aria-label="切換深色模式">☾</button>
+  </nav>
+</header>
+<main class="rules">
+  <h1>規則</h1>
+  <p>選出一組牌。顏色、形狀、填色、數量，每項都須全部相同或全部不同。</p>
+  <dl>
+    <div><dt>IN</dt><dd>3 張一組，81 張牌。</dd></div>
+    <div><dt>AT</dt><dd>4 張一組，256 張牌。</dd></div>
+  </dl>
+  <p>每組得 1 分。桌面無解時自動補牌，牌庫耗盡且無解時結算。</p>
+  <p>每日挑戰在同一日期使用相同牌序。紀錄儲存在這個瀏覽器。</p>
+</main>
+</body>
+</html>

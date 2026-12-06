@@ -1,13 +1,11 @@
-const test = require('node:test');
+﻿const test = require('node:test');
 const assert = require('node:assert/strict');
 const game = require('../engine.js');
 
-test('normal and crazy have 81 unique three-card-deck cards', () => {
-  for (const mode of ['normal', 'crazy']) {
-    const deck = game.createDeck(mode);
-    assert.equal(deck.length, 81);
-    assert.equal(new Set(deck.map(card => card.id)).size, 81);
-  }
+test('IN has 81 unique cards', () => {
+  const deck = game.createDeck('normal');
+  assert.equal(deck.length, 81);
+  assert.equal(new Set(deck.map(card => card.id)).size, 81);
 });
 
 test('hard mode keeps four-valued attributes and four-card sets', () => {

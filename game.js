@@ -6,7 +6,7 @@
   const size = engine.setSize(mode);
   const minimum = mode === 'hard' ? 24 : 12;
   const board = $('board');
-  const names = { normal: 'IN · 經典入門', hard: 'AT · 進階挑戰', crazy: 'SP · 巔林特別篇' };
+  const names = { normal: 'IN', hard: 'AT' };
   const attributes = { num: '數量', shape: '形狀', fill: '填色', color: '顏色' };
   const words = { red: '紅色', green: '綠色', purple: '紫色', yellow: '黃色', oval: '橢圓', diamond: '菱形', squiggle: '曲線', rectangle: '矩形', solid: '實心', striped: '條紋', open: '空心', dotted: '點點' };
   const rawDate = new URLSearchParams(location.search).get('daily');
@@ -21,8 +21,9 @@
   let message = '';
   let notice = '';
   $('modeLabel').textContent = names[mode];
-  $('dailyLabel').textContent = daily ? `每日牌局 · ${daily}` : '自由牌局';
+  $('dailyLabel').textContent = daily ? `每日牌局 · ${daily}` : '';
 
+  $('dailyLabel').hidden = !daily;
   function readRecords(key) {
     try {
       const records = JSON.parse(localStorage.getItem(key) || '[]');
@@ -45,7 +46,7 @@
     $('history').replaceChildren();
     for (const record of rows) {
       const row = document.createElement('tr');
-      const label = record.mode === 'legacy' ? '舊版' : names[record.mode] || '舊版';
+      const label = names[record.mode] || '舊版';
       for (const value of [record.date, label + (record.daily ? ` · ${record.daily}` : ''), record.time, record.score, record.correct, record.wrong, record.hints ?? '—']) {
         const cell = document.createElement('td');
         cell.textContent = typeof value === 'string' || typeof value === 'number' ? String(value).slice(0, 100) : '—';
@@ -65,21 +66,29 @@
     renderHistory();
   }
   function cardSvg(card) {
-    const color = { red: '#c34d48', green: '#357457', purple: '#8054b0', yellow: '#ac7c15' }[card.color];
+    const color = { red: '#bd2e3b', green: '#087457', purple: '#713bad', yellow: '#886100' }[card.color];
     const id = `pattern-${card.id}`;
-    const pattern = card.fill === 'dotted' ? `<circle cx="3" cy="3" r="1.5" fill="${color}"/>` : `<path d="M0 0V8" stroke="${color}" stroke-width="3"/>`;
+    const pattern = card.fill === 'dotted'
+      ? `<circle cx="4" cy="4" r="2" fill="${color}"/>`
+      : `<path d="M0 0V8" stroke="${color}" stroke-width="2.8"/>`;
     const fill = card.fill === 'solid' ? color : card.fill === 'open' ? 'none' : `url(#${id})`;
     const shape = {
       oval: '<ellipse cx="50" cy="25" rx="39" ry="17"',
-      diamond: '<polygon points="50,4 94,25 50,46 6,25"',
-      rectangle: '<rect x="10" y="8" width="80" height="34" rx="4"',
-      squiggle: '<path d="M8 25 C15 5 32 4 47 17 C65 33 75 34 92 12 C87 38 72 48 53 34 C33 19 23 16 8 38 Z"'
+      diamond: '<polygon points="50,3 94,25 50,47 6,25"',
+      rectangle: '<rect x="10" y="7" width="80" height="36" rx="2"',
+      squiggle: '<path d="M8 31 C11 11 28 3 46 14 C64 25 73 26 92 12 C89 33 72 46 54 35 C36 24 25 23 8 37 Z"'
     }[card.shape];
+    const columns = card.num > 2 ? 2 : card.num;
+    const rows = Math.ceil(card.num / columns);
     let symbols = '';
     for (let index = 0; index < card.num; index++) {
-      symbols += `<g transform="translate(0 ${index * 51})">${shape} fill="${fill}" stroke="${color}" stroke-width="3"/></g>`;
+      const row = Math.floor(index / columns);
+      const rowCount = Math.min(columns, card.num - row * columns);
+      const x = (2 - rowCount) * 53 + (index % columns) * 106;
+      const y = (2 - rows) * 27 + row * 54;
+      symbols += `<g transform="translate(${x} ${y})">${shape} fill="${fill}" stroke="${color}" stroke-width="4"/></g>`;
     }
-    return `<svg viewBox="0 0 100 ${card.num * 51}" width="70" height="${Math.min(96, card.num * 32)}" aria-hidden="true"><defs><pattern id="${id}" width="8" height="8" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">${pattern}</pattern></defs>${symbols}</svg>`;
+    return `<svg viewBox="0 0 206 104" aria-hidden="true"><defs><pattern id="${id}" width="8" height="8" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">${pattern}</pattern></defs>${symbols}</svg>`;
   }
   function find() { return engine.findSet(cards, mode); }
   function replenish() {
@@ -119,8 +128,7 @@
     $('pauseBtn').textContent = paused ? '繼續' : '暫停';
     $('hintBtn').disabled = !started || paused || ended || processing;
     $('hintBtn').textContent = `給我提示${hints ? ` (${hints})` : ''}`;
-    $('dealMore').hidden = true;
-    $('status').textContent = paused ? '休息一下，按「繼續」回到牌局。' : message;
+    $('status').textContent = paused ? '已暫停。' : message;
   }
   function hideModal() {
     $('modalRoot').style.display = 'none';
@@ -137,7 +145,7 @@
     score = wrong = hints = elapsed = 0;
     started = paused = ended = processing = false;
     notice = '';
-    message = `準備好了嗎？按「開始遊戲」，選取 ${size} 張牌。`;
+    message = `選 ${size} 張牌。`;
     updateTime();
     render();
   }
@@ -147,7 +155,7 @@
     started = true;
     runStart = Date.now();
     clock = setInterval(updateTime, 250);
-    message = `找一組 ${size} 張的 Set，讓靈感自己找上門。`;
+    message = `選 ${size} 張牌。`;
     render();
     board.children[0]?.focus({ preventScroll: true });
   }
@@ -159,10 +167,10 @@
     clearInterval(clock);
     updateTime();
     saveRecord();
-    message = `本局完成！找到 ${score} 組 Set，用時 ${$('timer').textContent}。${notice}`;
+    message = `結束：${score} 組 · ${$('timer').textContent}。${notice}`;
     const root = $('modalRoot');
     root.style.display = 'block';
-    root.innerHTML = `<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle"><p class="eyebrow">Well played!</p><h2 id="resultTitle">又收集了一點快樂。</h2><p>找到 ${score} 組 Set · ${$('timer').textContent}<br>錯誤 ${wrong} 次 · 提示 ${hints} 次</p><p id="saveNotice"></p><div class="actions"><button class="btn-primary" id="playAgain">再玩一次</button><button class="btn-ghost" id="closeResult">查看牌局</button></div></section></div>`;
+    root.innerHTML = `<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle"><h2 id="resultTitle">結束</h2><p>找到 ${score} 組 Set · ${$('timer').textContent}<br>錯誤 ${wrong} 次 · 提示 ${hints} 次</p><p id="saveNotice"></p><div class="actions"><button class="btn-primary" id="playAgain">再玩</button><button class="btn-ghost" id="closeResult">關閉</button></div></section></div>`;
     $('saveNotice').textContent = notice;
     $('playAgain').addEventListener('click', () => { boot(); start(); $('hintBtn').focus(); });
     $('closeResult').addEventListener('click', () => { hideModal(); $('resetBtn').focus(); });
@@ -180,14 +188,14 @@
     const valid = engine.isSet(chosen, mode);
     if (valid) {
       score++;
-      message = mode === 'crazy' ? '沼菿弌組 Set！巔林精靈為你鼓掌。' : '找到了！這些卡牌，果然很合拍。';
+      message = '配對成功。';
     } else {
       wrong++;
       const failed = Object.keys(attributes).filter(key => {
         const count = new Set(chosen.map(card => card[key])).size;
         return count !== 1 && count !== size;
       });
-      message = `差一點！${failed.map(key => attributes[key]).join('、')}要全部相同或全部不同。`;
+      message = `${failed.map(key => attributes[key]).join('、')}要全部相同或全部不同。`;
     }
     render();
     setTimeout(() => {
@@ -230,7 +238,7 @@
     selected = [];
     hints++;
     const group = find();
-    message = `第 ${group.map(index => index + 1).join('、')} 張牌是一組 Set，已以黃色標示。提示已使用 ${hints} 次。`;
+    message = `第 ${group.map(index => index + 1).join('、')} 張是一組。`;
     render();
     group.forEach(index => board.children[index].classList.add('hint'));
   });
@@ -257,7 +265,7 @@
       return;
     }
     if (event.target.closest('input,textarea,select') || event.ctrlKey || event.metaKey || event.altKey) return;
-    if (event.key === 'Escape' && !processing) { selected = []; message = '已取消選牌，重新找找看。'; render(); }
+    if (event.key === 'Escape' && !processing) { selected = []; message = '已取消選牌。'; render(); }
     if (event.key.toLowerCase() === 'h') $('hintBtn').click();
     if (event.key.toLowerCase() === 'p') $('pauseBtn').click();
   });
