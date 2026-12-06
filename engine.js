@@ -1,10 +1,9 @@
-(function (root) {
+﻿(function (root) {
   'use strict';
 
   const VALUES = {
     normal: { numbers: [1, 2, 3], shapes: ['oval', 'diamond', 'squiggle'], fills: ['solid', 'striped', 'open'], colors: ['red', 'green', 'purple'] },
-    hard: { numbers: [1, 2, 3, 4], shapes: ['oval', 'diamond', 'squiggle', 'rectangle'], fills: ['solid', 'striped', 'open', 'dotted'], colors: ['red', 'green', 'purple', 'yellow'] },
-    crazy: { numbers: [1, 2, 3], shapes: ['oval', 'diamond', 'squiggle'], fills: ['solid', 'striped', 'open'], colors: ['red', 'green', 'purple'] }
+    hard: { numbers: [1, 2, 3, 4], shapes: ['oval', 'diamond', 'squiggle', 'rectangle'], fills: ['solid', 'striped', 'open', 'dotted'], colors: ['red', 'green', 'purple', 'yellow'] }
   };
   const ATTRIBUTES = ['num', 'shape', 'fill', 'color'];
 
