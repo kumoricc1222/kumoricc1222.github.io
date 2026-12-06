@@ -97,6 +97,27 @@ test('each game entry can finish a complete board and save seven-column history 
   }
 });
 
+test('a set on a full board is replaced in its original slots', () => {
+  for (const mode of ['normal', 'hard']) {
+    const app = harness(mode, {}, '?daily=2026-12-06');
+    app.get('startBtn').click();
+    const before = app.cards();
+    const minimum = mode === 'hard' ? 24 : 12;
+    assert.equal(before.length, minimum);
+    const indices = engine.findSet(before, mode);
+    const shuffled = engine.shuffle(engine.createDeck(mode), `${mode}-2026-12-06`);
+    const replacements = shuffled.slice(minimum, minimum + indices.length);
+    for (const index of [...indices].reverse()) app.get('board').children[index].click();
+    app.flush();
+    const after = app.cards();
+    assert.equal(after.length, minimum);
+    for (let index = 0; index < minimum; index++) {
+      const replacementIndex = indices.indexOf(index);
+      assert.equal(after[index].id, replacementIndex < 0 ? before[index].id : replacements[replacementIndex].id, `${mode} slot ${index}`);
+    }
+  }
+});
+
 test('restart cancels an in-flight selection callback and preserves daily initial deal', () => {
   const app = harness('normal', {}, '?daily=2026-12-06');
   const initial = app.cards().map(card => card.id);

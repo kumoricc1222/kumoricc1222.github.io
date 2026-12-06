@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>規則｜石山巔林</title>
+  <title>Set 規則與難度選擇</title>
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
 
@@ -20,13 +20,28 @@
 </header>
 <main class="rules">
   <h1>規則</h1>
-  <p>選出一組牌。顏色、形狀、填色、數量，每項都須全部相同或全部不同。</p>
+  <p>人話：三張牌是 Set ⇔ 在每一個屬性上，不是三張都一樣，就是三張都不同。</p>
+  <p>屬性：顏色/幾何形狀/內部塗色/數量</p>
   <dl>
-    <div><dt>IN</dt><dd>3 張一組，81 張牌。</dd></div>
-    <div><dt>AT</dt><dd>4 張一組，256 張牌。</dd></div>
+    <div><dt><a href="normalmode.html">IN</a></dt><dd>3 張一組，81 張牌。</dd></div>
+    <div><dt><a href="hardmode.html">AT</a></dt><dd>4 張一組，256 張牌。每個屬性須四張都相同或四張都不同。</dd></div>
   </dl>
+  <p>選取難度以開始遊戲</p>
   <p>每組得 1 分。桌面無解時自動補牌，牌庫耗盡且無解時結算。</p>
   <p>每日挑戰在同一日期使用相同牌序。紀錄儲存在這個瀏覽器。</p>
+  <details class="history">
+    <summary>數學定義</summary>
+    <p>定義：設 Z₃ = {0,1,2}，其運算為模 3 的加法。則 Z₃⁴ 表示四維向量空間，其元素為 (a₁,a₂,a₃,a₄)，其中 aᵢ ∈ Z₃。</p>
+    <p>對應到 Set 遊戲，每張牌可以視為 Z₃⁴ 中的一個元素。三張牌 x,y,z ∈ Z₃⁴ 構成一個 Set ⇔ x + y + z = (0,0,0,0) 其中加法在 Z₃⁴ 中進行。</p>
+  </details>
+  <details class="history">
+    <summary>原版提示</summary>
+    <ul>
+      <li>看看提示就知道怎麼組了0v0</li>
+      <li>如果牌發滿了都沒有set，可以重開遊戲並去買一張彩票</li>
+      <li>手機轉橫屏正確食用</li>
+    </ul>
+  </details>
 </main>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AT｜石山巔林</title>
+  <title>單只因 Set 給木 AT</title>
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
   <script src="engine.js" defer></script>
@@ -21,7 +21,7 @@
 </header>
 <main class="game">
   <div class="game-bar">
-    <div class="game-title"><h1 id="modeLabel">AT</h1><span id="dailyLabel" hidden></span></div>
+    <div class="game-title"><h1>單只因 Set 給木 <span id="modeLabel">AT</span></h1><span id="dailyLabel" hidden></span></div>
     <div class="game-stats">
       <div><span>時間</span><strong id="timer">00:00</strong></div>
       <div><span>得分</span><strong id="score">0</strong></div>
@@ -29,15 +29,15 @@
     </div>
   </div>
   <div class="game-controls">
-    <button id="startBtn" type="button" class="primary">開始</button>
+    <button id="startBtn" type="button" class="primary">開始遊戲</button>
     <button id="pauseBtn" type="button" disabled>暫停</button>
     <button id="hintBtn" type="button" disabled>提示</button>
-    <button id="resetBtn" type="button">重開</button>
+    <button id="resetBtn" type="button">重新開始</button>
   </div>
   <p id="status" class="status" role="status">選 4 張牌。</p>
   <div id="board" class="board" role="group" aria-label="選 4 張牌"></div>
   <details class="history">
-    <summary>紀錄<span>最佳 <strong id="bestScore">—</strong></span></summary>
+    <summary>歷史紀錄<span>最佳 <strong id="bestScore">—</strong></span></summary>
     <p class="round-stats">本局正確 <strong id="correct">0</strong> ・ 錯誤 <strong id="wrong">0</strong></p>
     <div class="table-scroll"><table><thead><tr><th>日期</th><th>模式</th><th>時間</th><th>得分</th><th>正確</th><th>錯誤</th><th>提示</th></tr></thead><tbody id="history"></tbody></table></div>
     <p id="historyEmpty">尚無紀錄。</p>
